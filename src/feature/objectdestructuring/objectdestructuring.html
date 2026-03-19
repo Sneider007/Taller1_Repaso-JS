@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DestructuringObjects</title>
+    <!--Favicon-->
+    <link rel="shortcut icon" href="/public/img/logosena.png" type="image/x-icon">
+    <link rel="stylesheet" href="src/shared/styles/styles.css">
+    <!-- Link Favicon Ctrl + Shift + R (Chrome cacheándolo)-->
+
+    <!--SEO Tags-->
+    <meta name="author" content="CRUD Datos | Feature-Based + Bootstrap 5">
+    <meta name="description" content="Aplicativo web Bootstrap">
+    <meta name="keywords" content="SENA, sena, Sena">
+
+    <!--Optimization Tags-->
+    <meta name="theme-color" content="#000000">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandhledFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-traslucent">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="src/shared/styles/styles.css">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #3fd7ff 0%, #2e97ff 35%, #0f2a57 100%);
+            color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        header,
+        .card,
+        footer {
+            background: #061b33 !important;
+            color: #f8f9fa !important;
+            border: 1px solid #134a86 !important;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-body {
+            background: linear-gradient(145deg, rgba(0, 67, 122, 0.8), rgba(6, 27, 55,0.8));
+        }
+
+        .title,
+        .h3,
+        .form-label,
+        .table thead th,
+        .text-white,
+        .text-light,
+        .btn,
+        .footer-text {
+            color: #f8f9fa !important;
+        }
+
+        .text-muted,
+        .form-control::placeholder {
+            color: #dfe7ff !important;
+            opacity: 0.85;
+        }
+
+        .form-control {
+            background: #0d2342 !important;
+            border: 1px solid #1c4e91 !important;
+            color: #f8f9fa !important;
+        }
+
+        .btn-primary {
+            background: #1ca0ff !important;
+            border: 1px solid #7fe1ff !important;
+            color: #0b1631 !important;
+            box-shadow: 0 0 8px rgba(28, 160, 255, 0.75);
+        }
+
+        .btn-warning,
+        .btn-danger,
+        .btn-outline-warning {
+            background: #134a86 !important;
+            border-color: #1fa3ff !important;
+            color: #f8f9fa !important;
+        }
+
+        .table {
+            color: #f8f9fa !important;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .table thead {
+            background: linear-gradient(165deg, #f0f4ff, #dbe9ff) !important;
+            color: #000 !important;
+        }
+
+        .table thead th {
+            color: #000 !important;
+            text-decoration: none !important;
+        }
+
+        footer {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header
+        class="container-fluid py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <img src="/public/img/logosena.png" alt="Logo SENA" class="logo" class="img-fluid" style="height: 40px;">
+
+        <div class="d-flex gap-5">
+            <a href="../../../index.html" class="text-white text-decoration-none">Crud</a>
+            <a href="../callback/callback.html" class="text-white text-decoration-none">Callback</a>
+            <a href="../promesas/promesas.html" class="text-white text-decoration-none">Promesas</a>
+            <a href="../asyncawait/asyncawait.html" class="text-white text-decoration-none">Async await</a>
+            <a href="objectdestructuring.html"
+                class="text-white text-decoration-none">Object Destructuring</a>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-warning" id="btnExportar">
+                <i class="bi bi-download"></i> Exportar JSON
+            </button>
+            <button class="btn btn-danger" id="btnBorrarTodo">
+                <i class="bi bi-trash3"></i> Borrar todo
+            </button>
+        </div>
+    </header>
+
+    <div>
+        <p class="h3 mb-1">Object Destructuring</p>
+        <p class="text-muted mb-0">El Object Destructuring es una característica de JavaScript que permite extraer
+            propiedades de un objeto y asignarlas a variables de manera más rápida y limpia.
+        </p>
+    </div>
+
+    <main class="container-fluid">
+        <div class="row g-4">
+
+            <!-- FORM -->
+            <div class="col-12 col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5 mb-1">Extraer Elementos</h2>
+                        <div class="d-grid gap-2">
+                            <!-- IMPORTANTE: type="button" para evitar recarga -->
+                            <button class="btn btn-primary" type="button" id="btnAdd" onclick="addData()">
+                                <i class="bi bi-eyeglasses"></i> Extraer
+                            </button>
+
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+
+                        <div class="table-responsive" id="tableData">
+                            <table class="table table-striped table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Extraccion de elementos </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div id="emptyState" class="text-center py-4 d-none"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer class="bg-dark">
+        <p class="py-4 text-center text-light mb-0">Didier Londoño - Copyright © 2026</p>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+        </script>
+    <script src="objectdestructuring.js"></script>
+
+</body>
+
+</html>

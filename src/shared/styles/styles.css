@@ -1,0 +1,78 @@
+body {
+  background: radial-gradient(circle at top, #3fd7ff 0%, #2e97ff 35%, #0f2a57 100%);
+  color: #f8f9fa;
+  min-height: 100vh;
+}
+
+header,
+.card,
+footer {
+  background: #061b33 !important;
+  color: #f8f9fa !important;
+  border: 1px solid #134a86 !important;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+.card-body {
+  background: linear-gradient(145deg, rgba(0, 67, 122, 0.8), rgba(6, 27, 55, 0.8));
+}
+
+.title,
+.h3,
+.form-label,
+.table thead th,
+.text-white,
+.text-light,
+.btn,
+.footer-text {
+  color: #f8f9fa !important;
+}
+
+.text-muted,
+.form-control::placeholder {
+  color: #dfe7ff !important;
+  opacity: 0.85;
+}
+
+.form-control {
+  background: #0d2342 !important;
+  border: 1px solid #1c4e91 !important;
+  color: #f8f9fa !important;
+}
+
+.btn-primary {
+  background: #1ca0ff !important;
+  border: 1px solid #7fe1ff !important;
+  color: #0b1631 !important;
+  box-shadow: 0 0 8px rgba(28, 160, 255, 0.75);
+}
+
+.btn-warning,
+.btn-danger,
+.btn-outline-warning {
+  background: #134a86 !important;
+  border-color: #1fa3ff !important;
+  color: #f8f9fa !important;
+}
+
+.table {
+  color: #f8f9fa !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.table thead {
+  background: linear-gradient(165deg, #f0f4ff, #dbe9ff) !important;
+  color: #000 !important;
+}
+
+.table thead th {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+#btnUpdate {
+  display: none;
+}
